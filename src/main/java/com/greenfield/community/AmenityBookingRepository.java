@@ -1,0 +1,3 @@
+package com.greenfield.community;
+import org.springframework.data.jpa.repository.JpaRepository; import java.time.LocalDate; import java.util.*;
+public interface AmenityBookingRepository extends JpaRepository<AmenityBooking,Long>{List<AmenityBooking> findByResidentOrderByBookingDateDesc(User u); List<AmenityBooking> findAllByOrderByRequestedAtDesc(); boolean existsByFacilityAndBookingDateAndStatus(String f,LocalDate d,BookingStatus s);}

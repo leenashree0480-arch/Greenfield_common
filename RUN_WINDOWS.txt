@@ -1,0 +1,17 @@
+GREENFIELD COMMON - MYSQL + LOGIN SETUP
+
+1. Make sure MySQL Server is running.
+2. Open MySQL Workbench or command prompt and run database_setup.sql.
+3. The application is configured for database: greenfield_common.
+4. Default username is root.
+5. If your MySQL root password is not admin, set it before starting: \n   PowerShell: $env:DB_USERNAME="root"
+   PowerShell: $env:DB_PASSWORD="YOUR_MYSQL_PASSWORD"
+6. Start from the folder containing pom.xml:
+   mvn clean spring-boot:run
+7. Open http://localhost:8080
+8. Create a resident account. The app now uses saveAndFlush and verifies that the account exists in the database before showing success.
+9. Usernames are stored normalized to lowercase and login is case-insensitive.
+
+If an old database has stale users, inspect them with:
+USE greenfield_common;
+SELECT id, username, name, block, home_no, role, enabled FROM users;
